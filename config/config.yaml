@@ -1,0 +1,27 @@
+master_path: "data/master_postal.csv"
+real_input_path: "data/real_input.csv"
+output_dir: "outputs/"
+
+columns:
+  subdis: "subdis_name"
+  dis: "dis_name"
+  city: "city_name"
+  postal_code: "postal_code"
+
+matching:
+  city_scorer: "WRatio"
+  dis_scorer: "WRatio"
+  subdis_scorer: "WRatio"
+  city_threshold: 85
+  dis_threshold: 85
+  subdis_threshold: 85
+
+generator:
+  n_rows: 1000
+  seed: 42
+  proportions:
+    benar: 0.70
+    typo_only: 0.10
+    kode_pos_salah: 0.08
+    kecamatan_salah: 0.07
+    kelurahan_salah: 0.05
